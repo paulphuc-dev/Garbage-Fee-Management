@@ -1,0 +1,19 @@
+{
+  "name": "QLTR",
+  "productName": "QLTR",
+  "description": "My Electron application description",
+  "keywords": [],
+  "main": "./main.js",
+  "version": "1.0.0",
+  "author": "Paul",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "npm": "11.1.0",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "electron": "35.0.0"
+  }
+}

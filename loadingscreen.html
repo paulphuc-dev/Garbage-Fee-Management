@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading Screen</title>
+    <style>
+        /* Màn hình toàn bộ */
+        body, html {
+            height: 100%;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Container chứa progress bar */
+        .loading-container {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* Logo */
+        .logo {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+
+        /* Tên ứng dụng */
+        .app-name {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Dòng thông báo kiểm tra kết nối */
+        .message {
+            font-size: 16px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        /* Progress bar */
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #4f1eff, #00bfff);
+            border-radius: 5px;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-container">
+        <!-- Logo của ứng dụng -->
+        <img src="./assets/BigLogo.png" alt="Logo" class="logo">
+        
+        <!-- Tên ứng dụng -->
+        <div class="app-name">Quản lý tiền rác</div>
+
+        <!-- Dòng kiểm tra kết nối -->
+        <div class="message">Đang tải tài nguyên...</div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+    <script>
+        // Kiểm tra kết nối mạng
+        function checkConnection() {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = resolve;
+                img.onerror = reject;
+                img.src = "https://www.google.com/images/branding/googlelogo/2x/googlelogo_light_color_92x30dp.png";  // Kiểm tra với Google
+            });
+        }
+
+        // Cập nhật tiến trình
+        function updateProgressBar() {
+            let progress = 0;
+            const progressBar = document.getElementById('progress-bar');
+            const interval = setInterval(() => {
+                progress += 5; // Tăng tiến trình mỗi lần 5%
+                progressBar.style.width = progress + '%';
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        }
+
+        // Kiểm tra kết nối và xử lý kết quả
+        checkConnection().then(() => {
+            // Nếu kết nối thành công
+            updateProgressBar();
+            setTimeout(() => {
+                window.location.href = "index.html"; // Chuyển đến trang chính của ứng dụng
+            }, 1000);
+        }).catch(() => {
+            // Nếu không kết nối được, thông báo lỗi
+            const messageElement = document.querySelector(".message");
+            messageElement.textContent = "Lỗi kết nối mạng!";
+            messageElement.style.color = "red";
+        });
+    </script>
+</body>
+</html>

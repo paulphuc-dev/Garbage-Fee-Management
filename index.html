@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./printlayout.css">
+    <link rel="stylesheet" href="./warningpopup.css">
+    <title>Phần mềm thu tiền rác</title>
+  </head>
+  <body>
+    <div class="custom-cursor">
+        <svg viewBox="0 0 30 30">
+            <polygon points="15,0 30,30 0,30" fill="skyblue" stroke="white" stroke-width="2"/></svg>
+    </div>
+    <div id="title">
+        <div>Quản lý tiền rác</div>
+        <div class="window-controls">
+            <button id="minimize-btn" class="minimize">➖</button>
+            <button id="maximize-btn" class="maximize">⛶</button>
+            <button id="close-btn" class="close">✖</button>
+        </div>
+    </div>
+
+
+    <div class="tab-container">
+        <div id="tab1" class="tab active">Phiếu thu tiền rác</div>
+        <div id="tab2" class="tab" >Quản lý các hộ</div>
+    </div>
+    
+
+    <div id="garbage-fee" class="content active">
+        <h2 id="year-title">Năm <span id="year"></span></h2>
+        
+        <table id="invoiceTable" class="table table-bordered">
+            <thead>
+                <tr>
+                    <th rowspan="2">STT</th>
+                    <th rowspan="2">Tên chủ hộ</th>
+                    <th rowspan="2">Địa chỉ</th>
+                    <th rowspan="2">Khu phố/Tổ DP</th>
+                    <th rowspan="2">SDT chủ hộ</th>
+                    <th colspan="12">Tháng</th>
+                    <th rowspan="2">Hành động</th>
+                </tr>
+                <tr>
+                    <th id="01">1</th><th id="02">2</th><th id="03">3</th>
+                    <th id="04">4</th><th id="05">5</th><th id="06">6</th>
+                    <th id="07">7</th><th id="08">8</th><th id="09">9</th>
+                    <th id="10">10</th><th id="11">11</th><th id="12">12</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Hàng mẫu, có thể thêm dữ liệu động bằng JavaScript -->
+            </tbody>
+        </table>
+        <div class="year-control">
+            <button class="arrow-left" onclick="changeYear(-1)">&#8592;</button>
+            <button class="arrow-right" onclick="changeYear(1)">&#8594;</button>
+        </div>
+        <div class="advanced">
+            <button class="backup_btn">Sao lưu</button>
+            <button class="restore_btn">Phục hồi</button>
+        </div>
+    </div>
+    <div id="household-management" class="content">
+        <h2 id="year-title">Danh sách các hộ trong phường </h2>
+        <button class="create_btn">Thêm</button>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Tên chủ hộ</th>
+                    <th>Địa chỉ</th>
+                    <th>Khu phố</th>
+                    <th>Số điện thoại chủ hộ</th>
+                    <th colspan="2"> Hành động</th>
+                </tr>
+                
+            </thead>
+            <tbody>
+                <!-- Hàng mẫu, có thể thêm dữ liệu động bằng JavaScript -->
+                <tr>
+                    <td>1</td>
+                    <td>Nguyễn Đức Anh</td>
+                    <td>15/4/2023</td>
+                    <td>12/6</td>
+                    <td>09387651</td>
+                    <td><button id="edit_btn" class="action_btn">Sửa</button></td>
+                    <td><button id="delete_btn" class="action_btn">Xóa</button></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="year-control">
+            <button class="next">&#8592;</button>
+            <button class="previous">&#8594;</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="invoiceOverlay">
+        <div class="invoice">
+            <h2 id="title">HÓA ĐƠN TIỀN RÁC</h2>
+            <h4 id="subtitle"></h4>
+            <div class="info"><span>Tên chủ hộ:</span><span>..............................</span></div>
+            <div class="info"><span>Địa chỉ:</span><span>....................................</span></div>
+            <div class="info"><span>Khu phố:</span><span>..............................</span></div>
+            <div class="info"><span>Nội dung đóng tiền:</span><span>.................</span></div>
+            <div class="info"><span>Tổng tiền:</span><span>..............................</span></div>
+            <div class="qr"><img src="#"></div>
+            
+        </div>
+    </div>
+
+    <!--Pop up này xuất hiển để báo lỗi-->
+    <div id="alertOverlay" class="overlay">
+        <div class="popup-box">
+            <h2>⚠️ Cảnh Báo</h2>
+            <p>Hành động này không thể hoàn tác. Bạn có chắc chắn muốn tiếp tục?</p>
+            <button class="close-btn" onclick="closePopup()">Đóng</button>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./script.js"></script>
+    <script src="./main.js"></script>
+    <script src="./renderer.js"></script>
+    <script src="./cursorcustom.js"></script>
+    <script src="./printaction.js"></script>
+    <script src="./payload.js"></script>
+  </body>
+</html>

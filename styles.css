@@ -1,0 +1,368 @@
+html, body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    cursor: none;
+}
+
+.custom-cursor {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out;
+}
+
+/* Tạo hình tam giác */
+.custom-cursor svg {
+    width: 100%;
+    height: 100%;
+}
+
+.click-effect {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: rgba(0, 162, 255, 0.651);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: clickAnimation 0.4s ease-out;
+}
+
+@keyframes clickAnimation {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+    }
+}
+
+
+.title-bar {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    background: #ddd;
+    -webkit-app-region: drag;
+}
+
+#title {
+    display: flex; /* Sử dụng flexbox để sắp xếp các phần tử */
+    justify-content: space-between; /* Đảm bảo có khoảng cách đều giữa phần tử tiêu đề và các nút điều khiển */
+    text-align: center;
+    padding: 10px 20px;
+    color: #333;
+}
+
+.title-text {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    position: absolute;  /* Định vị tuyệt đối */
+    top: 5px;           /* Cách mép trên 10px */
+    right: 15px; 
+}
+
+button {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;  /* Giảm kích thước ký tự */
+    line-height: 8px;
+    font-weight: bold;
+    background-color: rgba(200, 200, 200, 0.8);
+    color: black;
+
+    -webkit-app-region: no-drag; /* Không cho kéo khi nhấn vào nút */
+    transition: background 0.3s;
+}
+
+.close { background: #ff5f57; }
+.minimize { background: #ffbd2e; }
+.maximize { background: #28c840; }
+
+button:focus { outline: none; }
+
+/* Hiệu ứng hover */
+.btn:hover {
+    opacity: 0.7;
+}
+
+#year-title{
+    text-align:  center;
+}
+.tab-container {
+     display: flex;
+    border-bottom: 3px solid #007bff;
+    margin-bottom: 10px;
+    justify-content: center;
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 15px 85px 15px 35px; /* Bo tròn góc trên */
+    transition: all 0.3s ease-in-out;
+    font-weight: 500;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.tab:hover {
+    background: linear-gradient(135deg, #d1eaff, #a8d8ff);
+    color: #000;
+    transform: translateY(-2px); /* Hiệu ứng nâng lên khi hover */
+}
+
+@keyframes floating {
+    0% { transform: translateY(-2px); }
+    50% { transform: translateY(2px); }
+    100% { transform: translateY(-2px); }
+}
+
+.tab.active {
+    /*background-color: rgb(11, 168, 230);*/
+    background: linear-gradient(90deg, #4f1eff, #00bfff);
+    color: white;
+    font-weight: bold;
+    animation: floating 1.5s infinite ease-in-out; /* Lặp vô hạn */
+}
+
+.content {
+    display: none;
+    padding: 20px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.content.active {
+    display: block;
+}
+
+/* Table Styling */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+    transition: transform 0.5s ease-in-out;
+}
+
+
+@keyframes slide-left {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-right {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+
+.table th, .table td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+.table thead tr:first-child th {
+    background-color: #dfe6e9;
+}
+
+.year-control {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.arrow-left{
+    margin-top: 15px;
+    background: linear-gradient(135deg, #62cff4,  #2c67f2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: none;
+    color: white;
+    transition: background 0.3s ease-in-out;
+    animation: glowing 1.5s infinite ease-in-out;
+}
+
+.next{
+    margin-top: 15px;
+    background: linear-gradient(135deg, #62cff4,  #2c67f2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: none;
+    color: white;
+    transition: background 0.3s ease-in-out;
+    animation: glowing 1.5s infinite ease-in-out;
+}
+
+.arrow-right{
+    margin-top: 15px;
+    background: linear-gradient(135deg, #62cff4,  #2c67f2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: none;
+    color: white;
+    transition: background 0.5s ease-in-out;
+    animation: glowing 1.5s infinite ease-in-out;
+}
+
+.previous{
+    margin-top: 15px;
+    background: linear-gradient(135deg, #62cff4,  #2c67f2);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    border: none;
+    color: white;
+    transition: background 0.5s ease-in-out;
+    animation: glowing 1.5s infinite ease-in-out;
+}
+
+.arrow-left:hover {
+    background-color: #0791cd;
+}
+
+.arrow-right:hover {
+    background-color: #0791cd;
+}
+
+@keyframes glowing {
+    0% { box-shadow: 0 0 5px rgba(173, 223, 243, 0.5); }
+    50% { box-shadow: 0 0 15px rgba(11, 168, 230, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(11, 168, 230, 0.5); }
+}
+
+.action_btn{
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    color: white;
+    height: 35px;
+    font-size: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.print-btn{
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    color: white;
+    height: 35px;
+    font-size: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.create_btn{
+    border: none;
+    border-radius: 8px;
+    width: 120px;
+    color: white;
+    height: 50px;
+    background: linear-gradient(135deg, #03d39f,  #45d403);
+    font-size: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.advanced {
+    display: flex;
+    justify-content: space-between;
+    width: 100%; /* hoặc giới hạn cụ thể nếu cần */
+    padding: 10px; /* tuỳ chỉnh */
+}
+
+.backup_btn{
+    border: none;
+    border-radius: 8px;
+    width: 100px;
+    color: white;
+    height: 50px;
+    background: linear-gradient(135deg, #d39b03,  #d40303);
+    font-size: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.restore_btn{
+    border: none;
+    border-radius: 8px;
+    width: 100px;
+    color: white;
+    height: 50px;
+    background: linear-gradient(135deg, #03d3b7,  #95d403);
+    font-size: 15px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.action_btn:hover{
+    transform: translateX(3px);
+}
+
+.print-btn:hover{
+    transform: translateX(3px);
+}
+
+.create_btn:hover{
+    transform: translateX(3px);
+}
+
+#print_btn{
+    background: linear-gradient(135deg, #62cff4,  #2c67f2);
+}
+
+#edit_btn{
+    background: linear-gradient(135deg, #deec1b,  #f1730b);
+}
+
+#delete_btn{
+    background: linear-gradient(135deg, #ec1be1,  #f51a1a);
+}
+
+.highlight {
+    background-color: #9cdbbd !important; /* Màu xanh nhạt */
+    transition: background-color 0.3s ease;
+}

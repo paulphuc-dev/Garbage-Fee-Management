@@ -1,0 +1,65 @@
+.overlay 
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Làm mờ nền */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: hidden;
+}
+
+/* Hiển thị overlay khi active */
+    .overlay.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Popup box */
+    .popup-box {
+        background: white;
+        padding: 20px;
+        width: 350px;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        transform: translateY(-30px);
+        transition: transform 0.3s ease-in-out;
+    }
+
+        /* Khi overlay active, popup hiển thị mượt mà */
+    .overlay.active .popup-box {
+        transform: translateY(0);
+    }
+
+        /* Tiêu đề */
+    .popup-box h2 {
+        margin: 0;
+        color: #e74c3c;
+    }
+
+        /* Nội dung */
+    .popup-box p {
+        color: #555;
+        margin: 10px 0 20px;
+    }
+
+    /* Nút đóng */
+    .popup-box .close-btn {
+        background: #e74c3c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s;
+    }
+
+    .popup-box .close-btn:hover {
+        background: #c0392b;
+    }
